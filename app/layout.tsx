@@ -13,6 +13,7 @@ import {
 import "./globals.css";
 
 const GTM_ID = "GTM-N2VST3XZ";
+const GA_MEASUREMENT_ID = "G-GBB0C6JMTP";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -77,10 +78,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
           strategy="afterInteractive"
         />
+        <Script
+          id="ga-script"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
         <Script id="gtm-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
         <Script
           id="adsense-script"

@@ -12,7 +12,7 @@ export const SITE_URL = normalizeUrl(
   process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.VERCEL_PROJECT_PRODUCTION_URL ||
     process.env.VERCEL_URL ||
-    "https://applynowindia.in"
+    "https://www.applynowindia.online"
 );
 
 export const SITE_NAME = "ApplyNow India";
