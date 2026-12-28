@@ -1,11 +1,26 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
+import { SITE_NAME, SITE_URL, getJobPath } from "@/lib/seo";
+import { JOB_POSTINGS } from "./data";
 import ExploreClient from "./explore-client";
 
 export const metadata: Metadata = {
-  title: "Explore Jobs — ApplyNow India",
+  title: "Explore Sarkari Jobs",
   description:
     "Browse and filter verified Sarkari (government) job notices across India by category, qualification, state, and closing date.",
+  alternates: {
+    canonical: `${SITE_URL}/explore`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/explore`,
+    title: `Explore Sarkari Jobs — ${SITE_NAME}`,
+    description:
+      "Browse and filter verified Sarkari (government) job notices across India by category, qualification, state, and closing date.",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+  },
 };
 
 function ExploreFallback() {
@@ -22,8 +37,21 @@ function ExploreFallback() {
 
 export default function ExplorePage() {
   return (
-    <Suspense fallback={<ExploreFallback />}>
-      <ExploreClient />
-    </Suspense>
+    <>
+      <Suspense fallback={<ExploreFallback />}>
+        <ExploreClient />
+      </Suspense>
+      <nav aria-label="All job postings" className="sr-only">
+        <ul>
+          {JOB_POSTINGS.map((job) => (
+            <li key={job.id}>
+              <Link href={getJobPath(job)}>
+                {job.title} — {job.organization} ({job.state})
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
   );
 }
