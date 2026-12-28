@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "ApplyNow India — Sarkari & Private Job Portal",
+  title: "ApplyNow India — Sarkari Job Portal",
   description:
-    "Discover verified Sarkari (government) and private sector job openings across India. Stay updated with UPSC, SSC, Railways, Banking, IT, and corporate vacancies.",
+    "Discover verified Sarkari (government) job openings across India. Stay updated with UPSC, SSC, Railways, Banking, Defence, and State PSC vacancies.",
 };
 
 const BACKGROUND_IMAGE =
@@ -48,7 +49,7 @@ export default function Home() {
               ApplyNow <span className="text-red-400">India</span>
             </span>
             <span className="mt-1 text-xs text-slate-300">
-              Sarkari &amp; Private Jobs
+              Sarkari Jobs
             </span>
           </div>
         </div>
@@ -57,31 +58,30 @@ export default function Home() {
         <div className="flex flex-col items-center gap-4 py-4 text-center sm:items-start sm:gap-5 sm:py-6 sm:text-left">
           <h1 className="max-w-lg text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl sm:leading-[1.15]">
             Your single destination for{" "}
-            <span className="text-orange-500">Sarkari</span> &amp;{" "}
-            <span className="text-green-500">Private</span> careers.
+            <span className="text-orange-500">Sarkari</span>{" "}
+            <span className="text-green-500">careers</span>.
           </h1>
 
           <p className="max-w-md text-base leading-7 text-slate-200/90 sm:text-lg sm:leading-8">
             Track official government vacancies—UPSC, SSC, Railways, Banking,
-            and State PSC—alongside curated private sector roles from top
-            employers across India.
+            Defence, and State PSC—across India.
           </p>
 
           <dl className="mt-2 grid w-full max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6 text-left">
             <div id="sarkari">
               <dt className="text-xs font-medium text-slate-300">
-                Government Sector
+                Central &amp; State
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-white">
+                UPSC, SSC, Railways &amp; PSC
+              </dd>
+            </div>
+            <div id="updates">
+              <dt className="text-xs font-medium text-slate-300">
+                Exam Updates
               </dt>
               <dd className="mt-1 text-sm font-semibold text-white">
                 Notifications, Admit Cards &amp; Results
-              </dd>
-            </div>
-            <div id="private">
-              <dt className="text-xs font-medium text-slate-300">
-                Private Sector
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-white">
-                Fresher, Tech &amp; Corporate Roles
               </dd>
             </div>
           </dl>
@@ -90,9 +90,9 @@ export default function Home() {
         {/* Bottom dual CTA actions */}
         <div className="flex w-full flex-col gap-5">
           <div className="flex w-full flex-col gap-3 text-base font-medium sm:w-auto sm:flex-row sm:gap-4">
-            <a
+            <Link
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-slate-900 shadow-sm transition-colors hover:bg-slate-100 sm:w-auto"
-              href="#sarkari"
+              href="/explore"
             >
               <svg
                 className="h-4 w-4"
@@ -109,10 +109,10 @@ export default function Home() {
                 <path d="M9 21v-4h6v4" />
               </svg>
               Explore Sarkari Jobs
-            </a>
-            <a
+            </Link>
+            <Link
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 text-white backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-white/20 sm:w-auto"
-              href="#private"
+              href="/explore"
             >
               <svg
                 className="h-4 w-4"
@@ -127,8 +127,8 @@ export default function Home() {
                 <rect x="2" y="7" width="20" height="14" rx="2" />
                 <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
               </svg>
-              Browse Private Jobs
-            </a>
+              Latest Notifications
+            </Link>
           </div>
 
           <p className="text-center text-xs text-slate-300/80 sm:text-left">

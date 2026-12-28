@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ApplyNow India",
   description:
-    "Discover verified Sarkari (government) and private sector job openings across India.",
+    "Discover verified Sarkari (government) job openings across India.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
