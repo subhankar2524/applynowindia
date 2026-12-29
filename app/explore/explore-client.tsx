@@ -366,9 +366,18 @@ export default function ExploreClient() {
     });
 
     return [...list].sort((a, b) => {
-      if (sortBy === "closing") return a.closingInDays - b.closingInDays;
+      if (sortBy === "closing") {
+        const aClosed = a.closingInDays < 0;
+        const bClosed = b.closingInDays < 0;
+        if (aClosed !== bClosed) return aClosed ? 1 : -1;
+        return aClosed
+          ? b.closingInDays - a.closingInDays
+          : a.closingInDays - b.closingInDays;
+      }
       if (sortBy === "vacancies") return b.vacancies - a.vacancies;
-      return b.postedAt.localeCompare(a.postedAt);
+      const aTime = Date.parse(a.postedAt) || 0;
+      const bTime = Date.parse(b.postedAt) || 0;
+      return bTime - aTime;
     });
   }, [
     categoryFilter,
@@ -675,7 +684,7 @@ export default function ExploreClient() {
                 const meta = POST_TYPE_META[job.postType];
                 const isSelected = activeJob?.id === job.id;
                 const isSaved = savedIds.has(job.id);
-                const isUrgent = job.closingInDays <= 14;
+                const isUrgent = job.closingInDays >= 0 && job.closingInDays <= 14;
 
                 return (
                   <article
@@ -989,7 +998,9 @@ function JobPreviewPanel({
             <dt className="text-[#525252]">Last date</dt>
             <dd
               className={` font-medium tabular-nums ${
-                job.closingInDays <= 14 ? "text-[#dc2626]" : "text-[#171717]"
+                job.closingInDays >= 0 && job.closingInDays <= 14
+                  ? "text-[#dc2626]"
+                  : "text-[#171717]"
               }`}
             >
               {job.deadline}

@@ -1,88 +1,6 @@
-export type PostType =
-  | "apply"
-  | "admit"
-  | "result"
-  | "answer_key"
-  | "syllabus";
+import type { JobPosting } from "./types";
 
-export interface PostTypeMeta {
-  id: PostType;
-  label: string;
-  ctaLabel: string;
-}
-
-export const POST_TYPE_META: Record<PostType, PostTypeMeta> = {
-  apply: {
-    id: "apply",
-    label: "New Apply",
-    ctaLabel: "Apply online",
-  },
-  admit: {
-    id: "admit",
-    label: "Admit Card",
-    ctaLabel: "Download admit card",
-  },
-  result: {
-    id: "result",
-    label: "Result",
-    ctaLabel: "Check result",
-  },
-  answer_key: {
-    id: "answer_key",
-    label: "Answer Key",
-    ctaLabel: "View answer key",
-  },
-  syllabus: {
-    id: "syllabus",
-    label: "Syllabus",
-    ctaLabel: "Download syllabus",
-  },
-};
-
-export const POST_TYPE_FILTERS: { id: "all" | PostType; label: string }[] = [
-  { id: "all", label: "All types" },
-  { id: "apply", label: "New Apply" },
-  { id: "admit", label: "Admit Card" },
-  { id: "result", label: "Result" },
-  { id: "answer_key", label: "Answer Key" },
-  { id: "syllabus", label: "Syllabus" },
-];
-
-export interface ImportantLink {
-  label: string;
-  url: string;
-}
-
-export interface JobPosting {
-  id: string;
-  postType: PostType;
-  title: string;
-  organization: string;
-  category: string;
-  location: string;
-  state: string;
-  qualification: string;
-  vacancies: number;
-  payLabel: string;
-  applicationStart: string;
-  deadline: string;
-  examDate: string;
-  postedAt: string;
-  closingInDays: number;
-  advtNo: string;
-  ageLimit: string;
-  applicationFee: string;
-  mode: string;
-  experience: string;
-  summary: string;
-  eligibilityDetails: string[];
-  selectionSteps: string[];
-  importantLinks: ImportantLink[];
-  imageUrl: string;
-  officialUrl: string;
-}
-
-export const JOB_POSTINGS: JobPosting[] = [
+export const JOBS_2026_12: JobPosting[] = [
   {
     id: "ssc-cgl-2026",
     postType: "apply",
@@ -411,29 +329,250 @@ export const JOB_POSTINGS: JobPosting[] = [
       "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=80",
     officialUrl: "https://ssc.gov.in",
   },
-];
-
-export const CATEGORIES = [
-  "All categories",
-  "Central Govt",
-  "Railways",
-  "Banking",
-  "Civil Services",
-  "Defence & R&D",
-  "State PSC",
-];
-
-export const QUALIFICATIONS = [
-  "All qualifications",
-  "12th Pass",
-  "Graduate",
-  "B.Tech / M.Tech",
-];
-
-export const STATES = [
-  "All locations",
-  "All India",
-  "Delhi",
-  "Karnataka",
-  "Uttar Pradesh",
+  {
+    id: "oicl-ao-2026",
+    postType: "apply",
+    title: "Administrative Officer (Scale-I) — Generalist & Specialist",
+    organization: "Oriental Insurance Company Ltd. (OICL)",
+    category: "Banking",
+    location: "Pan-India",
+    state: "All India",
+    qualification: "Graduate",
+    vacancies: 596,
+    payLabel: "₹50,925 – ₹96,765",
+    applicationStart: "29 Dec 2026",
+    deadline: "12 Jan 2027",
+    examDate: "Prelims: 25 Jan 2027",
+    postedAt: "29 Dec 2026",
+    closingInDays: 14,
+    advtNo: "OICL/AO/2026-27",
+    ageLimit: "21 – 30 yrs",
+    applicationFee: "Gen/OBC: ₹1,000 · SC/ST/PwBD: Intimation charges",
+    mode: "Online (OICL Careers)",
+    experience: "Fresher eligible (Generalist)",
+    summary:
+      "Scale-I Administrative Officer recruitment covering 200 Generalist and 396 Specialist posts (IT, Legal, Finance/Accounts, Medical, and more) across India.",
+    eligibilityDetails: [
+      "Generalist: Bachelor's degree in any discipline from a recognised university",
+      "Specialist: Graduation / Post-Graduation in the relevant professional discipline",
+      "Age relaxation: OBC (3 yrs), SC/ST (5 yrs), PwBD (10 yrs)",
+    ],
+    selectionSteps: [
+      "Preliminary Objective Examination",
+      "Main Examination (Objective + Descriptive)",
+      "Personal Interview",
+    ],
+    importantLinks: [
+      { label: "OICL Official Careers Portal", url: "https://www.orientalinsurance.org.in" },
+      { label: "Apply Online (AO Scale-I)", url: "https://www.orientalinsurance.org.in" },
+    ],
+    imageUrl:
+      "https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?auto=format&fit=crop&w=1000&q=80",
+    officialUrl: "https://www.orientalinsurance.org.in",
+  },
+  {
+    id: "rrb-group-d-2026",
+    postType: "apply",
+    title: "RRB Group D Level-1 Recruitment — Indicative Notice",
+    organization: "Railway Recruitment Board (RRB)",
+    category: "Railways",
+    location: "Pan-India",
+    state: "All India",
+    qualification: "10th / ITI",
+    vacancies: 35600,
+    payLabel: "₹18,000 basic (Level-1)",
+    applicationStart: "05 Jan 2027",
+    deadline: "03 Feb 2027",
+    examDate: "To be notified",
+    postedAt: "28 Dec 2026",
+    closingInDays: 36,
+    advtNo: "CEN 10/2026",
+    ageLimit: "18 – 33 yrs (UR/EWS)",
+    applicationFee: "Gen/OBC/EWS: ₹500 (₹400 refund) · SC/ST/Women: ₹250 (full refund)",
+    mode: "Online (rrbapply.gov.in)",
+    experience: "Fresher eligible",
+    summary:
+      "Massive Level-1 drive for approximately 35,600 vacancies across 15 post categories including Track Maintainer Grade-IV, Pointsman-B, and Workshop/S&T Assistants.",
+    eligibilityDetails: [
+      "Passed Class 10th (Matriculation) from a recognised board OR ITI from NCVT/SCVT",
+      "Age reckoned as on 01 Jan 2027 with standard OBC (3 yrs) and SC/ST (5 yrs) relaxation",
+      "Fee refund processed automatically after appearing in the CBT",
+    ],
+    selectionSteps: [
+      "Computer Based Test (CBT)",
+      "Physical Efficiency Test (PET)",
+      "Document Verification & Medical Examination",
+    ],
+    importantLinks: [
+      { label: "Unified RRB Application Portal", url: "https://www.rrbapply.gov.in" },
+      { label: "Indian Railways RRB Updates", url: "https://rrb.indianrailways.gov.in" },
+    ],
+    imageUrl:
+      "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80",
+    officialUrl: "https://www.rrbapply.gov.in",
+  },
+  {
+    id: "mppsc-sse-2027",
+    postType: "apply",
+    title: "State Service Examination (SSE) 2027 — Prelims Form",
+    organization: "Madhya Pradesh Public Service Commission",
+    category: "State PSC",
+    location: "Indore / Across MP",
+    state: "Madhya Pradesh",
+    qualification: "Graduate",
+    vacancies: 361,
+    payLabel: "₹56,100+ (post-wise, 7th CPC)",
+    applicationStart: "26 Dec 2026",
+    deadline: "08 Jan 2027",
+    examDate: "Prelims: 07 Feb 2027",
+    postedAt: "24 Dec 2026",
+    closingInDays: 10,
+    advtNo: "15/2026",
+    ageLimit: "21 – 40 yrs (DSP: 21 – 33 yrs)",
+    applicationFee: "UR/Out-of-state: ₹500 · MP SC/ST/OBC/EWS: ₹250 (+₹40 portal)",
+    mode: "Online (MPPSC portal)",
+    experience: "Fresher eligible",
+    summary:
+      "Combined notification for 361 State Service posts including Naib Tehsildar (117), Excise SI (37), Cooperative Inspector (37), DSP (22), and Deputy Collector (13).",
+    eligibilityDetails: [
+      "Bachelor's degree in any stream from a recognised university",
+      "Final-year graduation students may appear in Prelims subject to passing before Mains form deadline",
+      "Correction window open from 28 Dec 2026 to 13 Jan 2027",
+    ],
+    selectionSteps: [
+      "Preliminary Examination (07 Feb 2027)",
+      "Main Written Examination",
+      "Interview & Document Verification",
+    ],
+    importantLinks: [
+      { label: "MPPSC Official Website", url: "https://mppsc.mp.gov.in" },
+      { label: "Online Application Portal", url: "https://mppsc.mp.gov.in" },
+    ],
+    imageUrl:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80",
+    officialUrl: "https://mppsc.mp.gov.in",
+  },
+  {
+    id: "rrc-wr-apprentice-2026",
+    postType: "apply",
+    title: "Western Railway Act Apprentices 2026–27 (No Exam)",
+    organization: "Railway Recruitment Cell, Western Railway",
+    category: "Railways",
+    location: "Mumbai / Western Zone",
+    state: "All India",
+    qualification: "10th / ITI",
+    vacancies: 6473,
+    payLabel: "Apprentice Stipend (as per rules)",
+    applicationStart: "24 Dec 2026",
+    deadline: "23 Jan 2027",
+    examDate: "Merit list: Feb 2027",
+    postedAt: "23 Dec 2026",
+    closingInDays: 25,
+    advtNo: "RRC/WR/02/2026",
+    ageLimit: "15 – 24 yrs (as on 23 Jan 2027)",
+    applicationFee: "Gen/OBC/EWS Male: ₹100 · SC/ST/PwBD/Female: Nil",
+    mode: "Online (rrc-wr.com)",
+    experience: "Fresher eligible",
+    summary:
+      "Engagement of 6,473 Act Apprentices across Western Railway divisions and workshops. Selection is strictly merit-based on Class 10 and ITI marks with no written exam.",
+    eligibilityDetails: [
+      "Passed Class 10 (Matriculation) with at least 50% aggregate marks",
+      "ITI certificate in the relevant designated trade issued by NCVT or SCVT",
+      "Age relaxation applicable for SC/ST (5 yrs), OBC (3 yrs), and PwBD",
+    ],
+    selectionSteps: [
+      "Merit List (10th + ITI Average Marks)",
+      "Document Verification at Division/Workshop",
+      "Medical Fitness Certificate",
+    ],
+    importantLinks: [
+      { label: "RRC Western Railway Portal", url: "https://www.rrc-wr.com" },
+      { label: "Trade-wise Vacancy Notice", url: "https://www.rrc-wr.com" },
+    ],
+    imageUrl:
+      "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80",
+    officialUrl: "https://www.rrc-wr.com",
+  },
+  {
+    id: "rrb-je-cbt1-result-2026",
+    postType: "result",
+    title: "Junior Engineer (JE / DMS / CMA) — CBT-1 Result & Scorecard",
+    organization: "Railway Recruitment Board (RRB)",
+    category: "Railways",
+    location: "Pan-India",
+    state: "All India",
+    qualification: "Diploma / B.Tech",
+    vacancies: 4487,
+    payLabel: "₹35,400 basic (Level-6)",
+    applicationStart: "30 Jul 2026",
+    deadline: "05 Jan 2027",
+    examDate: "CBT-2: Jan 2027 (Tentative)",
+    postedAt: "21 Dec 2026",
+    closingInDays: 7,
+    advtNo: "CEN 04/2026",
+    ageLimit: "18 – 36 yrs",
+    applicationFee: "Not applicable",
+    mode: "Online login (Regional RRB)",
+    experience: "CBT-1 appeared candidates",
+    summary:
+      "Region-wise CBT-1 results and normalised scorecards are live for the revised 4,487 vacancies of Junior Engineer, DMS, and CMA posts. Shortlisted candidates advance to CBT-2.",
+    eligibilityDetails: [
+      "Log in on your respective regional RRB portal using Registration Number and DOB",
+      "Download and save the scorecard before the link closes in early January 2027",
+      "Check category-wise cut-off marks published alongside the merit list PDF",
+    ],
+    selectionSteps: [
+      "CBT-1 Screening Test (Completed)",
+      "CBT-2 Technical & General Exam (Jan 2027)",
+      "Document Verification & Medical",
+    ],
+    importantLinks: [
+      { label: "Unified RRB Portal", url: "https://rrb.indianrailways.gov.in" },
+      { label: "Candidate Login / Scorecard", url: "https://www.rrbapply.gov.in" },
+    ],
+    imageUrl:
+      "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80",
+    officialUrl: "https://rrb.indianrailways.gov.in",
+  },
+  {
+    id: "uppsc-pcs-key-2026",
+    postType: "answer_key",
+    title: "PCS (Upper Subordinate) Prelims 2026 — Provisional Answer Key",
+    organization: "Uttar Pradesh Public Service Commission",
+    category: "State PSC",
+    location: "Prayagraj / Across UP",
+    state: "Uttar Pradesh",
+    qualification: "Graduate",
+    vacancies: 500,
+    payLabel: "₹56,100 – ₹1,77,500",
+    applicationStart: "12 Aug 2026",
+    deadline: "19 Dec 2026",
+    examDate: "Exam held: 06 Dec 2026",
+    postedAt: "12 Dec 2026",
+    closingInDays: -10,
+    advtNo: "A-1/E-1/2026",
+    ageLimit: "21 – 40 yrs",
+    applicationFee: "No objection fee",
+    mode: "PDF download (Booklet-wise)",
+    experience: "Prelims appeared candidates",
+    summary:
+      "Provisional answer keys for UPPSC PCS Prelims 2026 GS Paper-I and CSAT Paper-II held on 06 Dec 2026. The offline objection window closed on 19 Dec 2026.",
+    eligibilityDetails: [
+      "Covers all question booklet series for GS Paper-I and CSAT Paper-II",
+      "Objection submission window closed on 19 Dec 2026",
+      "Final answer key and Prelims result will be published on uppsc.up.nic.in",
+    ],
+    selectionSteps: [
+      "Preliminary Examination (06 Dec 2026)",
+      "Main Written Examination",
+      "Personal Interview",
+    ],
+    importantLinks: [
+      { label: "UPPSC Official Portal", url: "https://uppsc.up.nic.in" },
+      { label: "Answer Key Notice Board", url: "https://uppsc.up.nic.in" },
+    ],
+    imageUrl:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80",
+    officialUrl: "https://uppsc.up.nic.in",
+  },
 ];

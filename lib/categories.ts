@@ -198,7 +198,14 @@ export function getJobsForCategory(category: CategoryPageDef): JobPosting[] {
       return job.postType === category.postType;
     }
     return job.category === category.categoryName;
-  }).sort((a, b) => a.closingInDays - b.closingInDays);
+  }).sort((a, b) => {
+    const aClosed = a.closingInDays < 0;
+    const bClosed = b.closingInDays < 0;
+    if (aClosed !== bClosed) return aClosed ? 1 : -1;
+    return aClosed
+      ? b.closingInDays - a.closingInDays
+      : a.closingInDays - b.closingInDays;
+  });
 }
 
 export function getLatestDateForJobs(jobs: JobPosting[]): Date | undefined {
