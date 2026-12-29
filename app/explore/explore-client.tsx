@@ -56,6 +56,7 @@ import {
   type JobPosting,
   type PostType,
 } from "./data";
+import { getJobUrl } from "@/lib/seo";
 
 type SortOption = "closing" | "vacancies" | "newest";
 type TypeFilter = "all" | PostType;
@@ -638,7 +639,13 @@ export default function ExploreClient() {
                         </div>
 
                         <h2 className="mt-2.5 text-[16px] font-medium leading-snug text-[#171717]">
-                          {job.title}
+                          <Link
+                            href={getJobUrl(job)}
+                            onClick={(e) => e.stopPropagation()}
+                            className="hover:underline underline-offset-4"
+                          >
+                            {job.title}
+                          </Link>
                         </h2>
 
                         <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-[#525252]">
@@ -681,16 +688,25 @@ export default function ExploreClient() {
                         </span>
                       </div>
 
-                      <a
-                        href={job.officialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#171717]/[0.1] bg-[#fafafa] px-3 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#171717] hover:text-white"
-                      >
-                        {meta.ctaLabel}
-                        <ArrowUpRightIcon />
-                      </a>
+                      <div className="flex items-center gap-2">
+                        <Link
+                          href={getJobUrl(job)}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex h-8 items-center rounded-lg border border-[#171717]/[0.1] bg-white px-3 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#fafafa]"
+                        >
+                          View details
+                        </Link>
+                        <a
+                          href={job.officialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#171717]/[0.1] bg-[#fafafa] px-3 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#171717] hover:text-white"
+                        >
+                          {meta.ctaLabel}
+                          <ArrowUpRightIcon />
+                        </a>
+                      </div>
                     </div>
                   </article>
                 );
@@ -800,29 +816,37 @@ function JobPreviewPanel({
       </div>
 
       {/* Primary dynamic action */}
-      <div className="flex items-center gap-2">
-        <a
-          href={job.officialUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#171717] px-4 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#2a2a2a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40"
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <a
+            href={job.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#171717] px-4 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#2a2a2a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40"
+          >
+            {meta.ctaLabel}
+            <ArrowUpRightIcon />
+          </a>
+          <button
+            type="button"
+            onClick={onToggleSave}
+            aria-pressed={isSaved}
+            aria-label={isSaved ? "Remove from saved" : "Save post"}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40 ${
+              isSaved
+                ? "border-[#dc2626]/30 bg-[#dc2626]/[0.06] text-[#dc2626]"
+                : "border-[#171717]/[0.08] bg-[#fafafa] text-[#525252] hover:bg-[#f4f4f5] hover:text-[#171717]"
+            }`}
+          >
+            <BookmarkIcon filled={isSaved} />
+          </button>
+        </div>
+        <Link
+          href={getJobUrl(job)}
+          className="flex h-9 w-full items-center justify-center rounded-lg border border-[#171717]/[0.1] bg-[#fafafa] px-4 text-[13px] font-medium text-[#171717] transition-colors duration-150 hover:bg-[#f4f4f5]"
         >
-          {meta.ctaLabel}
-          <ArrowUpRightIcon />
-        </a>
-        <button
-          type="button"
-          onClick={onToggleSave}
-          aria-pressed={isSaved}
-          aria-label={isSaved ? "Remove from saved" : "Save post"}
-          className={`flex h-10 w-10 items-center justify-center rounded-lg border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40 ${
-            isSaved
-              ? "border-[#dc2626]/30 bg-[#dc2626]/[0.06] text-[#dc2626]"
-              : "border-[#171717]/[0.08] bg-[#fafafa] text-[#525252] hover:bg-[#f4f4f5] hover:text-[#171717]"
-          }`}
-        >
-          <BookmarkIcon filled={isSaved} />
-        </button>
+          Open full details page →
+        </Link>
       </div>
 
       {/* Key details grid */}

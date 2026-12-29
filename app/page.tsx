@@ -132,7 +132,13 @@ export default function Home() {
           </div>
 
           <p className="text-center text-xs text-slate-300/80 sm:text-left">
-            Updated daily · Free for job seekers · Pan-India coverage
+            Updated daily · Free for job seekers · Pan-India coverage ·{" "}
+            <Link
+              href="/blog"
+              className="underline decoration-white/40 underline-offset-4 hover:text-white"
+            >
+              Read our Blog
+            </Link>
           </p>
         </div>
       </main>

@@ -142,7 +142,17 @@ export default async function JobDetailPage({ params }: JobPageProps) {
           </ol>
         </nav>
 
-        <article className="rounded-2xl border border-[#171717]/[0.08] bg-white p-6 shadow-sm sm:p-8">
+        <article className="overflow-hidden rounded-2xl border border-[#171717]/[0.08] bg-white shadow-sm">
+          {job.imageUrl && (
+            <div className="aspect-[16/7] w-full overflow-hidden bg-neutral-100">
+              <img
+                src={job.imageUrl}
+                alt={job.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
+          <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-medium text-white">
               {typeMeta.label}
@@ -247,6 +257,7 @@ export default async function JobDetailPage({ params }: JobPageProps) {
               </a>
             </div>
           </section>
+          </div>
         </article>
       </main>
     </div>
