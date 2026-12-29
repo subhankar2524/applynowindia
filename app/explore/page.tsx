@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { CATEGORY_PAGES, getCategoryPath } from "@/lib/categories";
 import { SITE_NAME, SITE_URL, getJobPath } from "@/lib/seo";
 import { JOB_POSTINGS } from "./data";
 import ExploreClient from "./explore-client";
@@ -41,6 +42,18 @@ export default function ExplorePage() {
       <Suspense fallback={<ExploreFallback />}>
         <ExploreClient />
       </Suspense>
+      <nav aria-label="Job categories" className="sr-only">
+        <Link href="/category">All Categories</Link>
+        <ul>
+          {CATEGORY_PAGES.map((category) => (
+            <li key={category.slug}>
+              <Link href={getCategoryPath(category.slug)}>
+                {category.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <nav aria-label="All job postings" className="sr-only">
         <ul>
           {JOB_POSTINGS.map((job) => (

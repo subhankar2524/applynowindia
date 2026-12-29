@@ -3,6 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JOB_POSTINGS, POST_TYPE_META } from "@/app/explore/data";
 import {
+  getCategoryPath,
+  getCategorySlugForName,
+  getCategorySlugForPostType,
+  getCategoryUrl,
+} from "@/lib/categories";
+import {
   SITE_NAME,
   SITE_URL,
   buildBreadcrumbJsonLd,
@@ -91,10 +97,13 @@ export default async function JobDetailPage({ params }: JobPageProps) {
 
   const typeMeta = POST_TYPE_META[job.postType];
   const url = getJobUrl(job);
+  const categorySlug = getCategorySlugForName(job.category);
+  const postTypeSlug = getCategorySlugForPostType(job.postType);
   const jobPostingJsonLd = buildJobPostingJsonLd(job);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", url: SITE_URL },
     { name: "Explore Jobs", url: `${SITE_URL}/explore` },
+    { name: job.category, url: getCategoryUrl(categorySlug) },
     { name: job.title, url },
   ]);
 
@@ -138,6 +147,15 @@ export default async function JobDetailPage({ params }: JobPageProps) {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
+            <li>
+              <Link
+                href={getCategoryPath(categorySlug)}
+                className="hover:text-neutral-900"
+              >
+                {job.category}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
             <li className="text-neutral-800">{job.title}</li>
           </ol>
         </nav>
@@ -154,12 +172,18 @@ export default async function JobDetailPage({ params }: JobPageProps) {
           )}
           <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-medium text-white">
+            <Link
+              href={getCategoryPath(postTypeSlug)}
+              className="rounded-full bg-slate-900 px-3 py-1 text-xs font-medium text-white hover:bg-slate-800"
+            >
               {typeMeta.label}
-            </span>
-            <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700">
+            </Link>
+            <Link
+              href={getCategoryPath(categorySlug)}
+              className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-200"
+            >
               {job.category}
-            </span>
+            </Link>
             <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700">
               {job.state}
             </span>
