@@ -169,6 +169,41 @@ function CloseIcon() {
   );
 }
 
+function LinkIcon() {
+  return (
+    <svg
+      className="h-4 w-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      className="h-4 w-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
+
 function formatNumber(value: number) {
   return new Intl.NumberFormat("en-IN").format(value);
 }
@@ -224,6 +259,8 @@ export default function ExploreClient() {
       ? (paramType as PostType)
       : "all";
 
+  const paramJob = searchParams.get("job");
+
   const [query, setQuery] = useState("");
   const [qualification, setQualification] = useState(QUALIFICATIONS[0]);
   const [stateFilter, setStateFilter] = useState(STATES[0]);
@@ -237,8 +274,15 @@ export default function ExploreClient() {
   const savedIds = useMemo(() => new Set(savedList), [savedList]);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [previewOpen, setPreviewOpen] = useState(true);
-  const [selectedId, setSelectedId] = useState<string>(JOB_POSTINGS[0].id);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const selectedId = useMemo(() => {
+    if (paramJob && JOB_POSTINGS.some((job) => job.id === paramJob)) {
+      return paramJob;
+    }
+    return JOB_POSTINGS[0].id;
+  }, [paramJob]);
 
   const updateParam = (key: string, value: string, defaultValue: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -249,6 +293,43 @@ export default function ExploreClient() {
     }
     const qs = params.toString();
     router.replace(qs ? `/explore?${qs}` : "/explore", { scroll: false });
+  };
+
+  const selectJob = (jobId: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("job", jobId);
+    router.replace(`/explore?${params.toString()}`, { scroll: false });
+    if (!previewOpen) setPreviewOpen(true);
+    setMobileSheetOpen(true);
+  };
+
+  const getPreviewShareUrl = (jobId: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("job", jobId);
+    return `${window.location.origin}/explore?${params.toString()}`;
+  };
+
+  const copyPreviewLink = async (jobId: string) => {
+    const url = getPreviewShareUrl(jobId);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedId(jobId);
+      window.setTimeout(() => {
+        setCopiedId((current) => (current === jobId ? null : current));
+      }, 2000);
+    } catch {
+      // Fallback for restricted clipboard contexts
+      const input = document.createElement("input");
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+      setCopiedId(jobId);
+      window.setTimeout(() => {
+        setCopiedId((current) => (current === jobId ? null : current));
+      }, 2000);
+    }
   };
 
   const toggleSave = (id: string) => {
@@ -599,11 +680,7 @@ export default function ExploreClient() {
                 return (
                   <article
                     key={job.id}
-                    onClick={() => {
-                      setSelectedId(job.id);
-                      if (!previewOpen) setPreviewOpen(true);
-                      setMobileSheetOpen(true);
-                    }}
+                    onClick={() => selectJob(job.id)}
                     className={`relative cursor-pointer rounded-xl border bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 ${
                       isSelected
                         ? "border-[#171717]/20"
@@ -725,7 +802,9 @@ export default function ExploreClient() {
               <JobPreviewPanel
                 job={activeJob}
                 isSaved={savedIds.has(activeJob.id)}
+                isCopied={copiedId === activeJob.id}
                 onToggleSave={() => toggleSave(activeJob.id)}
+                onCopyLink={() => copyPreviewLink(activeJob.id)}
                 onClose={() => setPreviewOpen(false)}
               />
             ) : (
@@ -744,7 +823,9 @@ export default function ExploreClient() {
             <JobPreviewPanel
               job={activeJob}
               isSaved={savedIds.has(activeJob.id)}
+              isCopied={copiedId === activeJob.id}
               onToggleSave={() => toggleSave(activeJob.id)}
+              onCopyLink={() => copyPreviewLink(activeJob.id)}
               onClose={() => setMobileSheetOpen(false)}
               embedded
             />
@@ -758,13 +839,17 @@ export default function ExploreClient() {
 function JobPreviewPanel({
   job,
   isSaved,
+  isCopied,
   onToggleSave,
+  onCopyLink,
   onClose,
   embedded = false,
 }: {
   job: JobPosting;
   isSaved: boolean;
+  isCopied: boolean;
   onToggleSave: () => void;
+  onCopyLink: () => void;
   onClose: () => void;
   embedded?: boolean;
 }) {
@@ -827,6 +912,19 @@ function JobPreviewPanel({
             {meta.ctaLabel}
             <ArrowUpRightIcon />
           </a>
+          <button
+            type="button"
+            onClick={onCopyLink}
+            aria-label={isCopied ? "Link copied" : "Copy preview link"}
+            title={isCopied ? "Link copied" : "Copy preview link"}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40 ${
+              isCopied
+                ? "border-emerald-600/30 bg-emerald-50 text-emerald-700"
+                : "border-[#171717]/[0.08] bg-[#fafafa] text-[#525252] hover:bg-[#f4f4f5] hover:text-[#171717]"
+            }`}
+          >
+            {isCopied ? <CheckIcon /> : <LinkIcon />}
+          </button>
           <button
             type="button"
             onClick={onToggleSave}
